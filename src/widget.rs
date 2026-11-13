@@ -8,7 +8,7 @@ use std::{
 
 use crate::{Rect, TEXT_LAYOUT};
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Default, PartialEq)]
 #[repr(C)]
 pub struct Pixel {
     pub b: u8,
@@ -222,6 +222,7 @@ pub struct DrawableBlock<'b, 'buffer> {
     pub damage: Rect,
 }
 
+#[derive(PartialEq, Clone)]
 pub enum TextPosition {
     Absolute(Vec2),
     Center,

@@ -1,3 +1,4 @@
+pub mod text_widget;
 pub mod widget;
 pub use common::{Rect, Vec2};
 use dbg_if::dbg_if_hash_ne;

@@ -1,6 +1,6 @@
 use std::ops::{Add, AddAssign};
 
-#[derive(Copy, Clone, Debug, Hash)]
+#[derive(Copy, Clone, Debug, Hash, PartialEq)]
 pub struct Vec2 {
     pub x: u32,
     pub y: u32,
