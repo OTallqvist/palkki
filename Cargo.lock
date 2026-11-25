@@ -182,6 +182,7 @@ dependencies = [
  "dbg_if",
  "fontdue",
  "surface_init",
+ "text_widget_macro",
  "time",
 ]
 
@@ -290,6 +291,15 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "text_widget_macro"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn",
 ]
 
 [[package]]

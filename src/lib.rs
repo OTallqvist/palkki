@@ -1,4 +1,5 @@
-pub mod text_widget;
+pub mod __private;
+pub use text_widget_macro::text_widget;
 pub mod widget;
 pub use common::{Rect, Vec2};
 use std::{
@@ -6,6 +7,22 @@ use std::{
     thread,
     time::Duration,
 };
+
+pub struct TextSettings {
+    pub size: f32,
+    pub color: crate::Pixel,
+    pub position: crate::TextPosition,
+}
+
+impl Default for TextSettings {
+    fn default() -> Self {
+        Self {
+            size: 12.,
+            color: crate::Pixel::WHITE,
+            position: crate::TextPosition::Center,
+        }
+    }
+}
 
 use fontdue::layout::{GlyphPosition, TextStyle};
 use surface_init::*;
@@ -98,7 +115,7 @@ impl Bar {
         if update_time > Duration::from_millis(100) && update_time < self.update_time {
             self.update_time = update_time;
         }
-        let positioning = widget.postioning(self.wl_data.surface_size());
+        let positioning = widget.positioning(self.wl_data.surface_size());
         let widget = match positioning {
             P::RightAlign { width } => {
                 let offset = Vec2::from_x(

@@ -6,7 +6,7 @@ use std::{
     time::{Duration, Instant},
 };
 
-use crate::{Rect, TEXT_LAYOUT};
+use crate::{Rect, TEXT_LAYOUT, TextSettings};
 
 #[derive(Clone, Copy, Default, PartialEq)]
 #[repr(C)]
@@ -184,7 +184,7 @@ pub enum Positioning {
 pub trait Widget {
     fn redraw(&mut self, block: &mut DrawableBlock) -> anyhow::Result<()>;
     ///How the widget wants to be placed
-    fn postioning(&self, bar_size: Vec2) -> Positioning;
+    fn positioning(&self, bar_size: Vec2) -> Positioning;
     ///Time between updates of this widget.
     ///The actual time between widget updates may be longer.
     ///Values below 100ms are not recomended.
@@ -296,14 +296,10 @@ impl DrawableBlock<'_, '_> {
     }
 
     ///Supports monospace left to right text
-    pub fn draw_text(
-        &mut self,
-        str: &str,
-        size: f32,
-        position: TextPosition,
-        color: Pixel,
-        //TODO:make the error useful
-    ) -> Result<(), BoundsError> {
+    pub fn draw_text(&mut self, str: &str, settings: TextSettings) -> Result<(), BoundsError> {
+        let size = settings.size;
+        let color = settings.color;
+        let position = settings.position;
         let glyphs = TEXT_LAYOUT.shape_text(str, size, crate::FontType::Default);
         let position = match position {
             TextPosition::Center => {
@@ -390,3 +386,17 @@ impl DrawableBlock<'_, '_> {
         }
     }
 }
+
+// text_widget_macro::text_widget!(
+//     Ram {
+//         update_time = 1000;
+//         positioning = Positioning::RightAlign { width: 100 }
+//         update = {
+//             hooked tuuba: bool = false;
+//             todo!();
+//         }
+//         struct Config {
+//             böö: bool
+//         }
+//     }
+// );
